@@ -4,10 +4,10 @@ def read_amount(text):
     text = text.strip()
     if not text.isdigit():
         raise ValueError("amount must be a whole number")
-    number = int(text)
-    if number < 1 or number > 10:
+    amount = int(text)
+    if amount < 1 or amount > 10:
         raise ValueError("amount must be from 1 to 10")
-    return number
+    return amount
 
 def sell(stock, snack, amount):
     left = stock[snack]
@@ -16,9 +16,9 @@ def sell(stock, snack, amount):
     stock[snack] = left - amount
 
 def handle_line(stock, line):
-    parts = line.split(":")
-    if len(parts) != 2:
+    if line.count(":") != 1:
         raise ValueError("use the format 'snack: amount'")
+    parts = line.split(":")
     snack = parts[0].strip().lower()
     amount = read_amount(parts[1])
     sell(stock, snack, amount)
@@ -50,22 +50,26 @@ while True:
 print(f"Accepted sales: {accepted}")
 print(f"Rejected sales: {rejected}")
 
-if not sold:
+if len(sold) == 0:
     print("Sold: none")
 else:
     print("Sold:")
-    best_snack = None
-    best_amount = 0
     for snack, amount in sold.items():
         print(f"  {snack}: {amount}")
+    best = None
+    best_amount = 0
+    for snack, amount in sold.items():
         if amount > best_amount:
-            best_snack = snack
+            best = snack
             best_amount = amount
-    print(f"Best seller: {best_snack} ({best_amount} portions)")
+    print(f"Best seller: {best} ({best_amount} portions)")
 
-empty = [snack for snack, left in stock.items() if left == 0]
-if empty:
-    print(f"Out of stock: {', '.join(empty)}")
-else:
+empty = []
+for snack, left in stock.items():
+    if left == 0:
+        empty.append(snack)
+
+if len(empty) == 0:
     print("Out of stock: none")
-  
+else:
+    print(f"Out of stock: {', '.join(empty)}")
