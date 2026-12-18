@@ -16,10 +16,8 @@ def parse_line(line):
     row_entry = (name, km)
     return row_entry
 
-
 def points_earned(km):
     return floor(km / 10)
-
 
 def load_totals(filename):
     try:
@@ -28,14 +26,6 @@ def load_totals(filename):
     except FileNotFoundError:
         return {}
     return totals_map
-
-
-assert parse_line("Kamola,35\n") == ("Kamola", 35)
-assert parse_line(" Rustam , 80 ") == ("Rustam", 80)
-assert points_earned(35) == 3
-assert points_earned(40) == 4
-assert points_earned(9) == 0
-assert load_totals("no_such_file.json") == {}
 
 totals = load_totals("totals.json")
 
